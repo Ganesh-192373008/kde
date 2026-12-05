@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KDE Lab Programs</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fafaf8;--fg:#1f1f1d;--muted:#6b6b66;--card:#fff;--code:#f1f0ec;--line:#e3e1db;--accent:#b4531f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b19;--fg:#ecebe6;--muted:#a09f98;--card:#242422;--code:#2c2c29;--line:#3a3a36;--accent:#e8895a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1b19;--fg:#ecebe6;--muted:#a09f98;--card:#242422;--code:#2c2c29;--line:#3a3a36;--accent:#e8895a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.8rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 28px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:20px}
+h2{font-size:1.15rem;margin:0 0 12px;color:var(--accent)}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
+pre{background:var(--code);border-radius:8px;padding:12px;margin:0;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>KDE Lab Programs</h1>
+<p class="sub">Expert system, knowledge base entailment, pie chart and ontology.</p>
+
+<section>
+<h2>1) Airline Ticket Refund Expert System</h2>
+<pre><code># Airline Ticket Refund Expert System
+fare = input("Enter fare class: ").lower()
+hours = int(input("Hours before departure: "))
+reason = input("Enter reason: ").lower()
+price = int(input("Enter ticket price: "))
+tier = input("Enter member tier: ").lower()
+claims = int(input("Previous refund claims: "))
+
+# 12 IF-THEN rules
+if claims &gt;= 4:
+    decision = "Escalate"
+    rule = "R1: High refund claims"
+elif reason == "medical":
+    decision = "Approve"
+    rule = "R2: Medical reason"
+elif reason == "weather":
+    decision = "Approve"
+    rule = "R3: Weather reason"
+elif tier == "platinum":
+    decision = "Approve"
+    rule = "R4: Platinum member"
+elif fare == "first":
+    decision = "Approve"
+    rule = "R5: First class"
+elif fare == "business":
+    decision = "Approve"
+    rule = "R6: Business class"
+elif hours &gt;= 48:
+    decision = "Approve"
+    rule = "R7: Early cancellation"
+elif tier == "gold":
+    decision = "Approve"
+    rule = "R8: Gold member"
+elif hours &lt; 2:
+    decision = "Reject"
+    rule = "R9: Late cancellation"
+elif reason == "personal":
+    decision = "Reject"
+    rule = "R10: Personal reason"
+elif price &lt; 1000:
+    decision = "Reject"
+    rule = "R11: Low ticket price"
+elif claims &gt;= 2:
+    decision = "Escalate"
+    rule = "R12: Previous claims"
+else:
+    decision = "Escalate"
+    rule = "Default rule"
+
+# Output and explanation
+print("Decision:", decision)
+print("Rule Fired:", rule)</code></pre>
+<h3>Sample output</h3>
+<pre><code>Enter fare class: economy
+Hours before departure: 24
+Enter reason: medical
+Enter ticket price: 5000
+Enter member tier: silver
+Previous refund claims: 0
+Decision: Approve
+Rule Fired: R2: Medical reason</code></pre>
+</section>
+
+<section>
+<h2>2) Knowledge Base Entailment</h2>
+<pre><code>E = True
+H = True
+L = False
+V = False
+
+# Rule R2
+if H:
+    L = True
+
+# Rule R1
+if L and E:
+    V = True
+
+print("L =", L)
+print("E =", E)
+print("H =", H)
+print("V =", V)
+
+if V:
+    print("KB entails V: YES")
+else:
+    print("KB entails V: NO")
+
+if not V:
+    print("KB entails NOT V: YES")
+else:
+    print("KB entails NOT V: NO")</code></pre>
+<h3>Output</h3>
+<pre><code>L = True
+E = True
+H = True
+V = True
+KB entails V: YES
+KB entails NOT V: NO</code></pre>
+</section>
+
+<section>
+<h2>3) Book Sales Pie Chart</h2>
+<pre><code>import matplotlib.pyplot as plt
+
+genres = ["Fiction", "Mystery", "Science", "History",
+          "Biography", "Self-help", "Comics"]
+books = [14, 9, 6, 5, 7, 11, 8]
+
+plt.pie(books, labels=genres, autopct="%1.1f%%")
+plt.title("Book Sales Distribution")
+plt.show()</code></pre>
+</section>
+
+<section>
+<h2>4) University Ontology (Owlready2)</h2>
+<h3>Install</h3>
+<pre><code>pip install owlready2</code></pre>
+<h3>Code</h3>
+<pre><code>from owlready2 import *
+
+onto = get_ontology("http://example.org/university.owl")
+
+with onto:
+    class Course(Thing):
+        pass
+    class CoreCourse(Course):
+        pass
+    class ElectiveCourse(Course):
+        pass
+    class Topic(Thing):
+        pass
+    class DatabaseTopic(Topic):
+        pass
+    class Student(Thing):
+        pass
+    class hasCompleted(ObjectProperty):
+        pass
+    class requiresPrerequisite(ObjectProperty):
+        pass
+
+    # Create topics
+    db = DatabaseTopic("DBMS")
+    sql = DatabaseTopic("SQL")
+
+    # Create courses
+    c1 = CoreCourse("DatabaseCourse")
+    c2 = ElectiveCourse("PythonCourse")
+
+    # Create student
+    s1 = Student("Student1")
+    s1.hasCompleted = [c1]
+    c2.requiresPrerequisite = [c1]
+
+    # Reasoner
+    sync_reasoner()
+
+    # Check eligibility
+    if c1 in s1.hasCompleted and c1 in c2.requiresPrerequisite:
+        print("Student is eligible for elective course")
+    else:
+        print("Student is not eligible")
+
+    print("Completed course:", c1.name)
+    print("Elective course:", c2.name)</code></pre>
+<h3>Output</h3>
+<pre><code>Student is eligible for elective course
+Completed course: DatabaseCourse
+Elective course: PythonCourse</code></pre>
+</section>
+</main>
+</body>
+</html>
